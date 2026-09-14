@@ -159,26 +159,70 @@ button {
   justify-content: space-between;
 }
 
-/* Monogram Logo */
-.logo-badge {
+/* Luxury Editorial Brand Lockup */
+.navbar-brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  transition: transform var(--transition-fast);
+}
+
+.navbar-brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand-monogram-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F4EFF9 0%, #E6DAF2 100%);
+  border: 1px solid rgba(156, 134, 184, 0.28);
+  display: flex;
+  align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  transition: transform var(--transition-bounce);
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(122, 98, 150, 0.12);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-fast);
+  flex-shrink: 0;
 }
 
-.logo-badge:hover {
-  transform: scale(1.08) rotate(-4deg);
+.navbar-brand:hover .brand-monogram-circle {
+  transform: rotate(-5deg) scale(1.06);
+  box-shadow: 0 6px 16px rgba(122, 98, 150, 0.2);
 }
 
-.logo-img {
+.monogram-img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: contain;
-  box-shadow: 0 4px 14px rgba(75, 45, 105, 0.12);
+}
+
+.brand-text-lockup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--color-text-title);
+  transition: color var(--transition-fast);
+}
+
+.navbar-brand:hover .brand-name-title {
+  color: #6C5782;
+}
+
+.brand-tagline {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8C7A9E;
+  text-transform: uppercase;
 }
 
 /* Menu Links */
@@ -221,11 +265,51 @@ button {
   width: 100%;
 }
 
-/* CTA Pill Button in Nav */
+/* CTA & Actions in Nav */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
+}
+
+/* Language Switcher */
+.lang-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(198, 185, 214, 0.22);
+  border: 1px solid rgba(156, 134, 184, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 3px 6px;
+  gap: 2px;
+}
+
+.lang-btn {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #6C5782;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.lang-btn:hover {
+  color: #362848;
+}
+
+.lang-btn.active {
+  background: #FFFFFF;
+  color: #553E6F;
+  box-shadow: 0 2px 6px rgba(75, 45, 105, 0.14);
+}
+
+.lang-divider {
+  font-size: 0.65rem;
+  color: #A999BD;
+  user-select: none;
 }
 
 .btn-cta-pill {
@@ -785,11 +869,38 @@ button {
   color: #00376B;
   font-weight: 600;
   font-size: 0.72rem;
+  margin-bottom: 6px;
 }
 
 .link-icon {
   width: 11px;
   height: 11px;
+}
+
+/* Mutual Followers */
+.ig-mutuals-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: #737373;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.mutuals-avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mutual-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #FFFFFF;
+  margin-right: -4px;
+  object-fit: cover;
 }
 
 /* 5. Profile Action Buttons */
@@ -807,7 +918,11 @@ button {
   border-radius: 7px;
   text-align: center;
   cursor: pointer;
-  transition: opacity 0.15s;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.ig-btn:hover {
+  transform: translateY(-1px);
 }
 
 .ig-btn-primary {
@@ -857,33 +972,78 @@ button {
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.ig-highlight-item:hover {
+  transform: scale(1.05);
 }
 
 .highlight-circle {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  border: 1px solid #DBDBDB;
-  padding: 2px;
+  border: 1.5px solid #E0D7EA;
+  padding: 2.5px;
   background: #FFFFFF;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.highlight-circle img {
+.highlight-circle-inner {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
+  background: #F4EFF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6C5782;
+}
+
+.highlight-icon-svg {
+  width: 20px;
+  height: 20px;
 }
 
 .highlight-title {
-  font-size: 0.62rem;
+  font-size: 0.65rem;
+  font-weight: 500;
   color: #262626;
-  max-width: 52px;
+  max-width: 56px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: center;
+}
+
+/* Simulated Instagram interactive hover hint */
+.iphone-screen {
+  cursor: pointer;
+}
+
+.ig-clickable-banner {
+  margin: 0 14px 8px;
+  background: linear-gradient(135deg, rgba(156, 134, 184, 0.12), rgba(244, 239, 249, 0.6));
+  border: 1px dashed #9C86B8;
+  border-radius: 6px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #553E6F;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+.ig-clickable-banner:hover {
+  background: rgba(156, 134, 184, 0.22);
 }
 
 /* 7. Feed Tabs */

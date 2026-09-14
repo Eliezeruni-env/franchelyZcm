@@ -253,4 +253,84 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // --- 6. Real-Time Dynamic iOS Status Bar Clock ---
+  const updateIphoneClock = () => {
+    const clockEl = document.getElementById('iphoneClock');
+    if (!clockEl) return;
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    clockEl.textContent = `${hours}:${minutes}`;
+  };
+
+  updateIphoneClock();
+  setInterval(updateIphoneClock, 1000);
+
+  // --- 7. Simulated Instagram Profile Interaction ---
+  // Clicking anywhere inside the simulated iPhone screen opens the real Instagram profile
+  const iphoneScreen = document.querySelector('.iphone-screen');
+  if (iphoneScreen) {
+    iphoneScreen.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return; // Allow natural links
+      window.open('https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==', '_blank');
+    });
+  }
+
+  // --- 8. Internationalization Engine (ES / EN) ---
+  const setLanguage = (lang) => {
+    if (typeof translations === 'undefined' || !translations[lang]) return;
+    localStorage.setItem('fz_preferred_lang', lang);
+    document.documentElement.lang = lang;
+
+    // 1. Text elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    // 2. HTML elements
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    // 3. Placeholder attributes
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (translations[lang][key]) {
+        el.setAttribute('placeholder', translations[lang][key]);
+      }
+    });
+
+    // 4. Update language switcher button states
+    const btnEs = document.getElementById('langEs');
+    const btnEn = document.getElementById('langEn');
+    if (btnEs && btnEn) {
+      if (lang === 'es') {
+        btnEs.classList.add('active');
+        btnEs.setAttribute('aria-pressed', 'true');
+        btnEn.classList.remove('active');
+        btnEn.setAttribute('aria-pressed', 'false');
+      } else {
+        btnEn.classList.add('active');
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnEs.classList.remove('active');
+        btnEs.setAttribute('aria-pressed', 'false');
+      }
+    }
+  };
+
+  const btnEs = document.getElementById('langEs');
+  const btnEn = document.getElementById('langEn');
+  if (btnEs) btnEs.addEventListener('click', () => setLanguage('es'));
+  if (btnEn) btnEn.addEventListener('click', () => setLanguage('en'));
+
+  // Load preferred or default language
+  const savedLang = localStorage.getItem('fz_preferred_lang') || 'es';
+  setLanguage(savedLang);
 });

@@ -27,24 +27,37 @@
   <!-- ==================== HEADER / NAVBAR ==================== -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <!-- Monogram Circular Logo -->
-      <a href="#inicio" class="logo-badge" aria-label="Franchely Zabala Inicio">
-        <img src="assets/logos/logo1_circle.png" alt="Logo Franchely Zabala" class="logo-img">
+      <!-- Luxury Editorial Brand Lockup -->
+      <a href="#inicio" class="navbar-brand" aria-label="Franchely Zabala Inicio">
+        <div class="brand-monogram-circle">
+          <img src="assets/logos/monogram_clean.png" alt="FZ" class="monogram-img">
+        </div>
+        <div class="brand-text-lockup">
+          <span class="brand-name-title">FRANCHELY ZABALA</span>
+          <span class="brand-tagline">COMMUNITY MANAGER</span>
+        </div>
       </a>
 
       <!-- Desktop Navigation Links -->
       <nav class="nav-menu" id="navMenu">
-        <a href="#inicio" class="nav-link active">INICIO</a>
-        <a href="#servicios" class="nav-link">SERVICIOS</a>
-        <a href="#portafolio" class="nav-link">PORTAFOLIO</a>
-        <a href="#sobre-mi" class="nav-link">SOBRE MÍ</a>
-        <a href="#contacto" class="nav-link">CONTACTO</a>
+        <a href="#inicio" class="nav-link active" data-i18n="nav_home">INICIO</a>
+        <a href="#servicios" class="nav-link" data-i18n="nav_services">SERVICIOS</a>
+        <a href="#portafolio" class="nav-link" data-i18n="nav_portfolio">PORTAFOLIO</a>
+        <a href="#sobre-mi" class="nav-link" data-i18n="nav_about">SOBRE MÍ</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav_contact">CONTACTO</a>
       </nav>
 
-      <!-- CTA Button -->
+      <!-- CTA Button & Actions -->
       <div class="nav-actions">
+        <!-- Bilingual Language Switcher -->
+        <div class="lang-switch-wrap" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn active" id="langEs" data-lang="es" aria-pressed="true">ES</button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
         <a href="#contacto" class="btn-cta-pill">
-          <span>¡HABLEMOS!</span>
+          <span data-i18n="nav_cta">¡HABLEMOS!</span>
           <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor">
             <path d="M7 13L13 7M13 7H7.5M13 7V12.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -69,14 +82,14 @@
         <div class="hero-left">
           <!-- Handwritten Sticker Note (Top-Left) -->
           <div class="handwritten-sticker sticker-left">
-            <span class="sticker-text">Ideas que conectan,<br>marcas que crecen</span>
+            <span class="sticker-text" data-i18n-html="hero_sticker_left">Ideas que conectan,<br>marcas que crecen</span>
             <svg class="sticker-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke-width="1.8"/>
             </svg>
           </div>
 
           <div class="hero-intro">
-            <span class="hero-eyebrow">HOLA, SOY</span>
+            <span class="hero-eyebrow" data-i18n="hero_eyebrow">HOLA, SOY</span>
             <h1 class="hero-title">
               Franchely<br>Zabala
               <span class="sparkle-icon" aria-hidden="true">
@@ -85,21 +98,21 @@
                 </svg>
               </span>
             </h1>
-            <h2 class="hero-subtitle">COMMUNITY MANAGER & CREATIVE CONTENT</h2>
+            <h2 class="hero-subtitle" data-i18n="hero_subtitle">COMMUNITY MANAGER & CREATIVE CONTENT</h2>
             
-            <p class="hero-description">
+            <p class="hero-description" data-i18n="hero_desc">
               Ayudo a marcas y emprendedores a conectar con su audiencia a través de contenido creativo, estrategias digitales y una comunicación auténtica.
             </p>
 
             <div class="hero-buttons">
               <a href="#servicios" class="btn-primary">
-                <span>CONOCE MIS SERVICIOS</span>
+                <span data-i18n="hero_btn_services">CONOCE MIS SERVICIOS</span>
                 <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
                 </svg>
               </a>
               <a href="#portafolio" class="btn-secondary">
-                <span>VER PORTAFOLIO</span>
+                <span data-i18n="hero_btn_portfolio">VER PORTAFOLIO</span>
               </a>
             </div>
           </div>
@@ -133,9 +146,9 @@
 
                 <div class="iphone-screen">
                   
-                  <!-- 1. Realistic iOS Status Bar -->
+                  <!-- 1. Realistic iOS Status Bar with Dynamic Live Clock -->
                   <div class="ios-status-bar">
-                    <span class="status-time">10:38</span>
+                    <span class="status-time" id="iphoneClock">10:38</span>
                     <div class="status-icons">
                       <!-- Signal bars -->
                       <svg class="ios-icon" viewBox="0 0 17 12" fill="currentColor">
@@ -150,9 +163,9 @@
                       </svg>
                       <!-- Battery -->
                       <div class="battery-wrap">
-                        <span class="battery-pct">73%</span>
+                        <span class="battery-pct">84%</span>
                         <div class="battery-outline">
-                          <div class="battery-fill" style="width: 73%;"></div>
+                          <div class="battery-fill" style="width: 84%;"></div>
                         </div>
                       </div>
                     </div>
@@ -179,86 +192,116 @@
                     </div>
                   </div>
 
-                  <!-- 3. Profile Information Row -->
+                  <!-- 3. Profile Information Row (Real Blue Avatar & Exact Stats) -->
                   <div class="ig-profile-header">
                     <!-- Avatar with Instagram Story Gradient Ring -->
                     <div class="ig-avatar-ring">
                       <div class="ig-avatar-inner">
-                        <img src="assets/logos/logo1_circle.png" alt="Franchely Zabala" class="ig-real-avatar">
+                        <img src="assets/logos/logo4.jpeg" alt="Franchely Zabala" class="ig-real-avatar">
                       </div>
                     </div>
 
-                    <!-- Statistics -->
+                    <!-- Statistics: 18 posts, 76 seguidores, 90 seguidos -->
                     <div class="ig-stats-container">
                       <div class="ig-stat-col">
-                        <span class="stat-number">19</span>
-                        <span class="stat-label">posts</span>
+                        <span class="stat-number">18</span>
+                        <span class="stat-label" data-i18n="ig_posts_count">publicaciones</span>
                       </div>
                       <div class="ig-stat-col">
-                        <span class="stat-number">56</span>
-                        <span class="stat-label">seguidores</span>
+                        <span class="stat-number">76</span>
+                        <span class="stat-label" data-i18n="ig_followers_count">seguidores</span>
                       </div>
                       <div class="ig-stat-col">
                         <span class="stat-number">90</span>
-                        <span class="stat-label">seguidos</span>
+                        <span class="stat-label" data-i18n="ig_following_count">seguidos</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- 4. Real Bio Section -->
+                  <!-- 4. Real Bio Section with Emojis and Mutuals -->
                   <div class="ig-bio-section">
-                    <div class="bio-display-name">Franchely Zabala | Content Manager ✨</div>
+                    <div class="bio-display-name" data-i18n="ig_title">Franchely Zabala | Content Manager ✨</div>
                     <div class="bio-category">Emprendedor(a) • Community Manager</div>
                     <div class="bio-text">
-                      🎨 Identidad visual y contenido con propósito.<br>
-                      📍 Santo Domingo, República Dominicana
+                      <div data-i18n="ig_bio_line1">💡 Transformo tus RRSS en aliadas de tu negocio.</div>
+                      <div data-i18n="ig_bio_line2">📸 Fotografía + 📝 Papelería Creativa</div>
+                      <div data-i18n="ig_bio_line3">💻 Asistencia Online 24/7</div>
+                      <div data-i18n="ig_bio_line4">✨ ¡Reserva ahora!</div>
                     </div>
-                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="bio-link" style="text-decoration: none;">
-                      <svg class="link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-                        <path d="M6.5 9.5l3-3m-1-2l1.5-1.5a3 3 0 014.24 4.24L12.74 8.74a3 3 0 01-4.24 0M7.26 7.26a3 3 0 010 4.24L5.76 13a3 3 0 01-4.24-4.24L3 7.26" stroke-width="1.6" stroke-linecap="round"/>
-                      </svg>
-                      <span>instagram.com/franchelyzcm</span>
-                    </a>
+                    <div class="ig-mutuals-row">
+                      <div class="mutuals-avatars">
+                        <img src="assets/images/avatar_daniela.jpg" alt="" class="mutual-thumb">
+                        <img src="assets/images/avatar_carlos.jpg" alt="" class="mutual-thumb">
+                      </div>
+                      <span class="mutuals-text" data-i18n="ig_mutual">imbebx, carrascowildania y 20 personas más siguen esta cuenta</span>
+                    </div>
                   </div>
 
                   <!-- 5. Profile Action Buttons -->
                   <div class="ig-action-buttons">
-                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-btn ig-btn-primary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Seguir</a>
-                    <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Te%20contacto%20desde%20tu%20perfil%20web." target="_blank" rel="noopener noreferrer" class="ig-btn ig-btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Mensaje</a>
-                    <a href="#contacto" class="ig-btn ig-btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Contacto</a>
-                    <button class="ig-btn ig-btn-icon" aria-label="Sugerir">
-                      <svg viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
-                      </svg>
-                    </button>
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-btn ig-btn-primary" data-i18n="ig_btn_follow" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Siguiendo ˅</a>
+                    <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Te%20contacto%20desde%20tu%20perfil%20web." target="_blank" rel="noopener noreferrer" class="ig-btn ig-btn-secondary" data-i18n="ig_btn_message" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Mensaje</a>
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-btn ig-btn-secondary" data-i18n="ig_btn_info" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Más inform...</a>
                   </div>
 
-                  <!-- 6. Story Highlights -->
+                  <!-- Clickable Banner Hint to visit real Instagram profile -->
+                  <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-clickable-banner">
+                    <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+                      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    <span data-i18n="ig_click_hint">Abrir perfil oficial en Instagram ↗</span>
+                  </a>
+
+                  <!-- 6. Story Highlights: Servicios, Clientes, Fotografías, RRSS -->
                   <div class="ig-highlights-scroll">
-                    <div class="ig-highlight-item">
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-highlight-item" style="text-decoration: none;">
                       <div class="highlight-circle">
-                        <img src="assets/images/mug_studio_logo_color.jpg" alt="Mug Studio Highlight">
+                        <div class="highlight-circle-inner">
+                          <svg class="highlight-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="4" width="18" height="12" rx="2" stroke-width="1.8"/>
+                            <line x1="2" y1="20" x2="22" y2="20" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        </div>
                       </div>
-                      <span class="highlight-title">Mug Studio</span>
-                    </div>
-                    <div class="ig-highlight-item">
+                      <span class="highlight-title" data-i18n="ig_hl_services">Servicios</span>
+                    </a>
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-highlight-item" style="text-decoration: none;">
                       <div class="highlight-circle">
-                        <img src="assets/logos/logo2.jpeg" alt="Logos Highlight">
+                        <div class="highlight-circle-inner">
+                          <svg class="highlight-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-width="1.8"/>
+                            <circle cx="9" cy="7" r="4" stroke-width="1.8"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-width="1.8"/>
+                          </svg>
+                        </div>
                       </div>
-                      <span class="highlight-title">Nuevo Logo</span>
-                    </div>
-                    <div class="ig-highlight-item">
+                      <span class="highlight-title" data-i18n="ig_hl_clients">Clientes</span>
+                    </a>
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-highlight-item" style="text-decoration: none;">
                       <div class="highlight-circle">
-                        <img src="assets/images/quienes_somos_post.svg" alt="Servicios Highlight">
+                        <div class="highlight-circle-inner">
+                          <svg class="highlight-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke-width="1.8"/>
+                            <circle cx="12" cy="13" r="4" stroke-width="1.8"/>
+                          </svg>
+                        </div>
                       </div>
-                      <span class="highlight-title">Servicios</span>
-                    </div>
-                    <div class="ig-highlight-item">
+                      <span class="highlight-title" data-i18n="ig_hl_photos">Fotografías</span>
+                    </a>
+                    <a href="https://www.instagram.com/franchelyzcm?stkn=MTNlamRienMwaWR4Nw==" target="_blank" rel="noopener noreferrer" class="ig-highlight-item" style="text-decoration: none;">
                       <div class="highlight-circle">
-                        <img src="assets/images/good_vibes_mirror.jpg" alt="Clientes Highlight">
+                        <div class="highlight-circle-inner">
+                          <svg class="highlight-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="18" cy="5" r="3" stroke-width="1.8"/>
+                            <circle cx="6" cy="12" r="3" stroke-width="1.8"/>
+                            <circle cx="18" cy="19" r="3" stroke-width="1.8"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke-width="1.8"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" stroke-width="1.8"/>
+                          </svg>
+                        </div>
                       </div>
-                      <span class="highlight-title">Clientes</span>
-                    </div>
+                      <span class="highlight-title" data-i18n="ig_hl_rrss">RRSS</span>
+                    </a>
                   </div>
 
                   <!-- 7. Feed Navigation Tabs -->
@@ -399,9 +442,9 @@
         
         <!-- Section Header -->
         <div class="section-header text-center">
-          <span class="section-tag">MIS SERVICIOS</span>
+          <span class="section-tag" data-i18n="services_tag">MIS SERVICIOS</span>
           <h2 class="section-title">
-            Todo lo que tu marca necesita
+            <span data-i18n="services_title">¿Cómo puedo ayudarte?</span>
             <span class="sparkle-icon" aria-hidden="true">✧</span>
           </h2>
         </div>
@@ -417,8 +460,8 @@
                 <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/>
               </svg>
             </div>
-            <h3 class="service-name">GESTIÓN DE RRSS</h3>
-            <p class="service-desc">Estrategia, planificación y contenido que conecta.</p>
+            <h3 class="service-name" data-i18n="service_1_title">Gestión de Redes Sociales (RRSS)</h3>
+            <p class="service-desc" data-i18n="service_1_desc">Estrategia integral, planificación mensual, creación de copys persuasivos, publicación y análisis de métricas para hacer crecer tu comunidad.</p>
           </div>
 
           <!-- Service 2: Fotografía -->
@@ -429,8 +472,8 @@
                 <circle cx="12" cy="13" r="4" stroke-width="1.5"/>
               </svg>
             </div>
-            <h3 class="service-name">FOTOGRAFÍA</h3>
-            <p class="service-desc">Captura la esencia de tu marca.</p>
+            <h3 class="service-name" data-i18n="service_2_title">Fotografía y Contenido Creativo</h3>
+            <p class="service-desc" data-i18n="service_2_desc">Producción visual de productos, sesiones fotográficas para marcas personales y creación de contenido estético optimizado para reels y posts.</p>
           </div>
 
           <!-- Service 3: Papelería Creativa -->
@@ -441,8 +484,8 @@
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h3 class="service-name">PAPELERÍA CREATIVA</h3>
-            <p class="service-desc">Diseños únicos para cada ocasión.</p>
+            <h3 class="service-name" data-i18n="service_3_title">Papelería Creativa & Diseño</h3>
+            <p class="service-desc" data-i18n="service_3_desc">Diseño de identidad visual, tarjetas de presentación, etiquetas, menús, empaques y piezas gráficas impresas o digitales.</p>
           </div>
 
           <!-- Service 4: Asistencia Online -->
@@ -453,8 +496,8 @@
                 <line x1="2" y1="20" x2="22" y2="20" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
             </div>
-            <h3 class="service-name">ASISTENCIA ONLINE</h3>
-            <p class="service-desc">Organiza, delega y avanza.</p>
+            <h3 class="service-name" data-i18n="service_4_title">Asistencia Online y Organización</h3>
+            <p class="service-desc" data-i18n="service_4_desc">Atención al cliente en mensajes directos y WhatsApp, gestión de correos, coordinación de citas y soporte administrativo digital.</p>
           </div>
 
           <!-- Service 5: Talleres -->
@@ -467,19 +510,19 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-width="1.5"/>
               </svg>
             </div>
-            <h3 class="service-name">TALLERES</h3>
-            <p class="service-desc">Aprende, crea y potencia tu marca.</p>
+            <h3 class="service-name" data-i18n="service_5_title">Talleres y Asesorías</h3>
+            <p class="service-desc" data-i18n="service_5_desc">Sesiones personalizadas 1 a 1 para emprendedores que desean gestionar sus propias redes con una estrategia clara y profesional.</p>
           </div>
 
-          <!-- Service 6: Y Más... -->
+          <!-- Service 6: Auditoría de Perfiles -->
           <div class="service-card">
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="service-icon">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-width="1.5"/>
               </svg>
             </div>
-            <h3 class="service-name">Y MÁS...</h3>
-            <p class="service-desc">Siempre hay nuevas ideas por crear.</p>
+            <h3 class="service-name" data-i18n="service_6_title">Auditoría de Perfiles</h3>
+            <p class="service-desc" data-i18n="service_6_desc">Diagnóstico profundo de tu cuenta de Instagram: optimización de biografía, feed, historias destacadas y plan de acción recomendado.</p>
           </div>
 
         </div>
@@ -508,14 +551,14 @@
 
         <!-- Right: Text & Signature Stamp -->
         <div class="about-right">
-          <span class="section-tag">SOBRE MÍ</span>
-          <h2 class="about-title">Creatividad, estrategia y compromiso</h2>
+          <span class="section-tag" data-i18n="about_tag">SOBRE MÍ</span>
+          <h2 class="about-title" data-i18n="about_title">Creatividad, estrategia y compromiso</h2>
           
-          <p class="about-text">
+          <p class="about-text" data-i18n="about_desc">
             Soy Franchely Zabala, creadora de contenido y community manager. Mi propósito es ayudar a marcas y personas a comunicar su esencia, construir comunidad y lograr sus objetivos digitales con creatividad y autenticidad.
           </p>
 
-          <p class="about-quote">
+          <p class="about-quote" data-i18n="about_quote">
             Tu visión + mi creatividad = grandes resultados ♡
           </p>
 
@@ -534,9 +577,9 @@
       <div class="portfolio-container">
         
         <div class="portfolio-header">
-          <span class="section-tag">MI TRABAJO</span>
+          <span class="section-tag" data-i18n="portfolio_tag">MI TRABAJO</span>
           <h2 class="section-title">
-            Algunos proyectos
+            <span data-i18n="portfolio_title">Algunos proyectos</span>
             <span class="sparkle-icon" aria-hidden="true">✧</span>
           </h2>
         </div>
@@ -561,26 +604,12 @@
                 <div class="item-inner">
                   <img src="assets/images/mug_studio_logo_color.jpg" alt="Mug Studio RD - Identidad de Marca" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Item 2: Quienes Somos Real Brand Post -->
-              <div class="portfolio-item card-image-preview" 
-                   data-title="Publicación de Marca: Quiénes Somos" 
-                   data-category="Social Media Content & Copy" 
-                   data-client="Franchely Zabala (@franchelyzcm)"
-                   data-desc="Post oficial editorial de presentación y propuesta de valor para redes sociales de @franchelyzcm. Diseñado para transformar perfiles en herramientas efectivas de promoción y ventas con autenticidad.">
-                <div class="item-inner">
-                  <img src="assets/images/quienes_somos_post.svg" alt="Quiénes Somos - Franchely Zabala Community Manager" loading="lazy">
-                  <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 3: Logo Oficial Lavanda (from assets/logos/logo2.jpeg) -->
+              <!-- Item 2: Logo Oficial Lavanda (from assets/logos/logo2.jpeg) -->
               <div class="portfolio-item card-image-preview" 
                    data-title="Identidad Institucional: Monograma Lavanda" 
                    data-category="Identidad de Marca" 
@@ -589,12 +618,12 @@
                 <div class="item-inner">
                   <img src="assets/logos/logo2.jpeg" alt="Logo Oficial Franchely Zabala" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Item 4: Mug Studio RD - Paleta de Colores -->
+              <!-- Item 3: Mug Studio RD - Paleta de Colores -->
               <div class="portfolio-item card-image-preview" 
                    data-title="Paleta Cromática & Branding: Mug Studio RD" 
                    data-category="Dirección Creativa & Color" 
@@ -603,26 +632,12 @@
                 <div class="item-inner">
                   <img src="assets/images/mug_studio_palette.jpg" alt="Paleta de Colores Mug Studio RD" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Item 5: Good Vibes Mirror Photo -->
-              <div class="portfolio-item card-image-preview" 
-                   data-title="Creación de Contenido Lifestyle & Good Vibes" 
-                   data-category="Fotografía Editorial & Lifestyle" 
-                   data-client="Marca Personal"
-                   data-desc="Fotografía lifestyle y conceptual con frases inspiradoras para marcas personales que buscan autenticidad, empatía y conexión emocional con su audiencia.">
-                <div class="item-inner">
-                  <img src="assets/images/good_vibes_mirror.jpg" alt="Good Content, Good Vibes - Creación de contenido" loading="lazy">
-                  <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 6: Mug Studio RD - Elementos y Badges -->
+              <!-- Item 4: Mug Studio RD - Elementos y Badges -->
               <div class="portfolio-item card-image-preview" 
                    data-title="Insignias Gráficas & Badges: Mug Studio RD" 
                    data-category="Ilustración & Packaging" 
@@ -631,12 +646,12 @@
                 <div class="item-inner">
                   <img src="assets/images/mug_studio_badges.jpg" alt="Badges e Ilustraciones Mug Studio RD" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Item 7: Monograma & Identidad Celeste (from assets/logos/logo3.jpeg) -->
+              <!-- Item 5: Monograma & Identidad Celeste (from assets/logos/logo3.jpeg) -->
               <div class="portfolio-item card-image-preview" 
                    data-title="Variante Celeste: Monograma Institucional" 
                    data-category="Identidad Corporativa" 
@@ -645,12 +660,12 @@
                 <div class="item-inner">
                   <img src="assets/logos/logo3.jpeg" alt="Logotipo Celeste Franchely Zabala" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Item 8: Mug Studio RD - Storytelling & Copy -->
+              <!-- Item 6: Mug Studio RD - Storytelling & Copy -->
               <div class="portfolio-item card-image-preview" 
                    data-title="Storytelling de Marca & Manifiesto: Mug Studio RD" 
                    data-category="Copywriting & Storytelling" 
@@ -659,7 +674,7 @@
                 <div class="item-inner">
                   <img src="assets/images/mug_studio_manifesto.jpg" alt="Storytelling Mug Studio RD" loading="lazy">
                   <div class="item-overlay">
-                    <span>Ver detalle ↗</span>
+                    <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
                 </div>
               </div>
@@ -682,9 +697,9 @@
       <div class="testimonials-container">
         
         <div class="section-header text-center">
-          <span class="section-tag">LO QUE DICEN DE MÍ</span>
+          <span class="section-tag" data-i18n="testimonials_tag">LO QUE DICEN DE MÍ</span>
           <h2 class="section-title">
-            Experiencias que inspiran
+            <span data-i18n="testimonials_title">Experiencias que inspiran</span>
             <span class="sparkle-icon" aria-hidden="true">✧</span>
           </h2>
         </div>
@@ -696,7 +711,7 @@
             <div class="testimonial-header">
               <img src="assets/images/avatar_daniela.jpg" alt="Daniela R." class="testimonial-avatar">
               <div class="testimonial-quote-box">
-                <p class="testimonial-text">
+                <p class="testimonial-text" data-i18n="testimonial_1_text">
                   "Trabajar con Franchely fue una de las mejores decisiones para mi marca. Su creatividad y compromiso se notan en cada detalle."
                 </p>
                 <div class="testimonial-author">— Daniela R.</div>
@@ -712,7 +727,7 @@
             <div class="testimonial-header">
               <img src="assets/images/avatar_carlos.jpg" alt="Carlos M." class="testimonial-avatar">
               <div class="testimonial-quote-box">
-                <p class="testimonial-text">
+                <p class="testimonial-text" data-i18n="testimonial_2_text">
                   "Siempre trae ideas frescas, entiende lo que necesito y lo convierte en contenido increíble. 100% recomendada!"
                 </p>
                 <div class="testimonial-author">— Carlos M.</div>
@@ -728,7 +743,7 @@
             <div class="testimonial-header">
               <img src="assets/images/avatar_valentina.jpg" alt="Valentina S." class="testimonial-avatar">
               <div class="testimonial-quote-box">
-                <p class="testimonial-text">
+                <p class="testimonial-text" data-i18n="testimonial_3_text">
                   "Una profesional increíble, puntual, creativa y con una vibra hermosa. Me ayudó a llevar mi marca al siguiente nivel."
                 </p>
                 <div class="testimonial-author">— Valentina S.</div>
@@ -759,10 +774,10 @@
           <!-- Banner CTA Row -->
           <div class="footer-cta-row">
             <div class="cta-phrase">
-              <span class="script-phrase">¿Listo para crear algo increíble juntos? ♡</span>
+              <span class="script-phrase" data-i18n="footer_phrase">¿Listo para crear algo increíble juntos? ♡</span>
             </div>
             <a href="#formulario-contacto" class="btn-cta-pill btn-footer-cta">
-              <span>¡HABLEMOS!</span>
+              <span data-i18n="nav_cta">¡HABLEMOS!</span>
               <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor">
                 <path d="M7 13L13 7M13 7H7.5M13 7V12.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -773,61 +788,61 @@
           <div class="contact-card-box" id="formulario-contacto">
             <div class="contact-card-inner">
               <div class="contact-header">
-                <span class="contact-eyebrow">ENVÍAME UN MENSAJE</span>
-                <h3 class="contact-title">Cuéntame sobre tu marca o proyecto</h3>
-                <p class="contact-subtitle">Completa este formulario y te responderé en menos de 24 horas para comenzar a trabajar juntos.</p>
+                <span class="contact-eyebrow" data-i18n="contact_eyebrow">ENVÍAME UN MENSAJE</span>
+                <h3 class="contact-title" data-i18n="contact_title">Cuéntame sobre tu marca o proyecto</h3>
+                <p class="contact-subtitle" data-i18n="contact_subtitle">Completa este formulario y te responderé en menos de 24 horas para comenzar a trabajar juntos.</p>
               </div>
 
               <form id="contactForm" class="contact-form" novalidate>
                 <div class="form-row-2">
                   <div class="form-group">
-                    <label for="contactName">Tu Nombre o Marca *</label>
-                    <input type="text" id="contactName" name="name" placeholder="Ej. Camila García" required>
+                    <label for="contactName" data-i18n="form_name_label">Tu Nombre o Marca *</label>
+                    <input type="text" id="contactName" name="name" placeholder="Ej. Camila García" data-i18n-placeholder="form_name_placeholder" required>
                     <span class="field-error" id="nameError">Por favor ingresa tu nombre.</span>
                   </div>
 
                   <div class="form-group">
-                    <label for="contactEmail">Tu Correo Electrónico *</label>
-                    <input type="email" id="contactEmail" name="email" placeholder="hola@tumarca.com" required>
+                    <label for="contactEmail" data-i18n="form_email_label">Tu Correo Electrónico *</label>
+                    <input type="email" id="contactEmail" name="email" placeholder="hola@tumarca.com" data-i18n-placeholder="form_email_placeholder" required>
                     <span class="field-error" id="emailError">Por favor ingresa un correo válido.</span>
                   </div>
                 </div>
 
                 <div class="form-row-2">
                   <div class="form-group">
-                    <label for="contactService">Servicio de interés</label>
+                    <label for="contactService" data-i18n="form_service_label">Servicio de interés</label>
                     <select id="contactService" name="service">
-                      <option value="Gestión Integral de Redes Sociales">Gestión de Redes Sociales (RRSS)</option>
-                      <option value="Fotografía y Contenido de Marca">Fotografía y Contenido Creativo</option>
-                      <option value="Papelería Creativa e Identidad">Papelería Creativa & Diseño</option>
-                      <option value="Asistencia Online y Organización">Asistencia Online</option>
-                      <option value="Talleres y Asesorías">Talleres y Asesorías Personalizadas</option>
-                      <option value="Otro Proyecto Personalizado">Otro Proyecto Personalizado</option>
+                      <option value="Gestión Integral de Redes Sociales" data-i18n="form_opt_1">Gestión de Redes Sociales (RRSS)</option>
+                      <option value="Fotografía y Contenido de Marca" data-i18n="form_opt_2">Fotografía y Contenido Creativo</option>
+                      <option value="Papelería Creativa e Identidad" data-i18n="form_opt_3">Papelería Creativa & Diseño</option>
+                      <option value="Asistencia Online y Organización" data-i18n="form_opt_4">Asistencia Online</option>
+                      <option value="Talleres y Asesorías" data-i18n="form_opt_5">Talleres y Asesorías Personalizadas</option>
+                      <option value="Otro Proyecto Personalizado" data-i18n="form_opt_6">Otro Proyecto Personalizado</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label for="contactPhone">WhatsApp o Teléfono (Opcional)</label>
-                    <input type="tel" id="contactPhone" name="phone" placeholder="+1 (000) 000-0000">
+                    <label for="contactPhone" data-i18n="form_phone_label">WhatsApp o Teléfono (Opcional)</label>
+                    <input type="tel" id="contactPhone" name="phone" placeholder="+1 (849) 264-5770" data-i18n-placeholder="form_phone_placeholder">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="contactMessage">¿En qué puedo ayudarte? *</label>
-                  <textarea id="contactMessage" name="message" rows="4" placeholder="Cuéntame sobre tus metas, fecha estimada o cualquier detalle de tu proyecto..." required></textarea>
+                  <label for="contactMessage" data-i18n="form_message_label">¿En qué puedo ayudarte? *</label>
+                  <textarea id="contactMessage" name="message" rows="4" placeholder="Cuéntame sobre tus metas, fecha estimada o cualquier detalle de tu proyecto..." data-i18n-placeholder="form_message_placeholder" required></textarea>
                   <span class="field-error" id="messageError">Por favor escribe tu mensaje.</span>
                 </div>
 
                 <div class="form-submit-row">
                   <button type="submit" class="btn-submit" id="submitBtn">
-                    <span class="btn-text">ENVIAR CORREO AHORA 💌</span>
+                    <span class="btn-text" data-i18n="form_submit_btn">ENVIAR CORREO AHORA 💌</span>
                     <span class="btn-loader" style="display: none;">Enviando...</span>
                   </button>
                   <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20tus%20servicios." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                     <svg viewBox="0 0 24 24" fill="currentColor" class="wa-btn-icon">
                       <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
                     </svg>
-                    <span>Escribir por WhatsApp</span>
+                    <span data-i18n="form_wa_btn">Escribir por WhatsApp</span>
                   </a>
                 </div>
               </form>
@@ -835,13 +850,13 @@
               <!-- Success Alert (Hidden initially) -->
               <div class="form-success-banner" id="formSuccess" style="display: none;">
                 <div class="success-icon">✨</div>
-                <h4>¡Mensaje preparado con éxito!</h4>
-                <p>Muchas gracias por contactarme. Te he redirigido a tu cliente de correo para enviar el mensaje directamente a <strong>Franchelyzabala5@gmail.com</strong>, o también puedes escribirme directamente a WhatsApp al <strong>+1 (849) 264-5770</strong>.</p>
+                <h4 data-i18n="form_success_title">¡Mensaje preparado con éxito!</h4>
+                <p data-i18n-html="form_success_desc">Muchas gracias por contactarme. Te he redirigido a tu cliente de correo para enviar el mensaje directamente a <strong>Franchelyzabala5@gmail.com</strong>, o también puedes escribirme directamente a WhatsApp al <strong>+1 (849) 264-5770</strong>.</p>
                 <div class="success-actions">
                   <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Te%20acabo%20de%20escribir%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                     Abrir WhatsApp (+1 849 264-5770)
                   </a>
-                  <button type="button" class="btn-reset-form" id="btnResetForm">Enviar otro mensaje</button>
+                  <button type="button" class="btn-reset-form" id="btnResetForm" data-i18n="form_success_reset">Enviar otro mensaje</button>
                 </div>
               </div>
             </div>
@@ -865,19 +880,19 @@
 
             <!-- Center: Quick Links -->
             <div class="footer-links-col">
-              <span class="footer-col-title">NAVEGACIÓN</span>
+              <span class="footer-col-title" data-i18n="footer_nav_title">NAVEGACIÓN</span>
               <ul class="footer-nav-list">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#portafolio">Portafolio</a></li>
-                <li><a href="#sobre-mi">Sobre Mí</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#inicio" data-i18n="nav_home">Inicio</a></li>
+                <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+                <li><a href="#portafolio" data-i18n="nav_portfolio">Portafolio</a></li>
+                <li><a href="#sobre-mi" data-i18n="nav_about">Sobre Mí</a></li>
+                <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
               </ul>
             </div>
 
             <!-- Right: Social Media Icons & Handle -->
             <div class="footer-social-col">
-              <span class="footer-col-title">CONTÁCTAME</span>
+              <span class="footer-col-title" data-i18n="footer_contact_title">CONTÁCTAME</span>
               <div class="social-icons-row">
                 <!-- WhatsApp -->
                 <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20tus%20servicios." target="_blank" rel="noopener noreferrer" class="social-btn btn-wa-social" aria-label="WhatsApp +1 849 264-5770">
@@ -910,8 +925,8 @@
 
           <!-- Bottom Copyright & Philosophy -->
           <div class="footer-legal-bar">
-            <p class="copyright-text">© 2025 Franchely Zabala. Todos los derechos reservados.</p>
-            <p class="footer-tags">Ideas ✦ Estrategia ✦ Resultados</p>
+            <p class="copyright-text" data-i18n="footer_rights">© 2025 Franchely Zabala. Todos los derechos reservados.</p>
+            <p class="footer-tags" data-i18n="footer_tags">Ideas ✦ Estrategia ✦ Resultados</p>
           </div>
 
         </div>
@@ -943,7 +958,7 @@
         </div>
         <div class="modal-info">
           <div class="modal-meta-top">
-            <span class="modal-badge" id="modalCategory">PROYECTO DESTACADO</span>
+            <span class="modal-badge" id="modalCategory" data-i18n="modal_badge">PROYECTO DESTACADO</span>
             <span class="modal-client-tag" id="modalClient">Mug Studio RD</span>
           </div>
           
@@ -951,22 +966,22 @@
           <p class="modal-desc" id="modalDesc">Descripción detallada del trabajo realizado.</p>
           
           <div class="modal-deliverables">
-            <span class="deliverable-tag">✦ Contenido Creativo</span>
-            <span class="deliverable-tag">✦ Estrategia Digital</span>
-            <span class="deliverable-tag">✦ Identidad de Marca</span>
+            <span class="deliverable-tag" data-i18n="modal_deliverable_1">✦ Contenido Creativo</span>
+            <span class="deliverable-tag" data-i18n="modal_deliverable_2">✦ Estrategia Digital</span>
+            <span class="deliverable-tag" data-i18n="modal_deliverable_3">✦ Identidad de Marca</span>
           </div>
 
           <div class="modal-cta-box">
-            <span class="modal-cta-text">¿Quieres un resultado así para tu marca?</span>
+            <span class="modal-cta-text" data-i18n="modal_cta_text">¿Quieres un resultado así para tu marca?</span>
             <div class="modal-cta-buttons">
               <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-modal-wa" id="btnModalWa">
                 <svg viewBox="0 0 24 24" fill="currentColor" class="wa-mini-icon">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
                 </svg>
-                <span>Hablemos por WhatsApp</span>
+                <span data-i18n="modal_btn_wa">Hablemos por WhatsApp</span>
               </a>
               <a href="#formulario-contacto" class="btn-primary btn-modal-contact" id="btnModalContact">
-                <span>Enviar Correo</span>
+                <span data-i18n="modal_btn_contact">Enviar Correo</span>
                 <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-mini-icon">
                   <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
                 </svg>
@@ -978,7 +993,8 @@
     </div>
   </div>
 
-  <!-- Main JavaScript File -->
-  <script src="script.js?v=3.1"></script>
+  <!-- Internationalization Translations & Core Scripts -->
+  <script src="translations.js"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>

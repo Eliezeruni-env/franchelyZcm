@@ -123,10 +123,13 @@ const translations = {
     form_phone_placeholder: "+1 (849) 264-5770",
     form_message_label: "¿En qué puedo ayudarte? *",
     form_message_placeholder: "Cuéntame sobre tus metas, fecha estimada o cualquier detalle de tu proyecto...",
-    form_submit_btn: "ENVIAR CORREO AHORA 💌",
+    form_submit_btn: "ENVIAR Y ABRIR WHATSAPP 📲✨",
+    form_submit_loading: "Preparando mensaje...",
     form_wa_btn: "Escribir por WhatsApp",
     form_success_title: "¡Mensaje preparado con éxito!",
-    form_success_desc: "Muchas gracias por contactarme. Te he redirigido a tu cliente de correo para enviar el mensaje directamente a <strong>Franchelyzabala5@gmail.com</strong>, o también puedes escribirme directamente a WhatsApp al <strong>+1 (849) 264-5770</strong>.",
+    form_success_desc: "Tus datos han sido procesados y te estamos redirigiendo a WhatsApp para que converses directamente con Franchely (+1 849 264-5770). Si no se abrió automáticamente, haz clic en el botón verde a continuación:",
+    form_success_btn_wa: "Continuar en WhatsApp (+1 849 264-5770)",
+    form_success_btn_email: "✉ Enviar también copia por Correo",
     form_success_reset: "Enviar otro mensaje",
 
     // Footer
@@ -265,10 +268,13 @@ const translations = {
     form_phone_placeholder: "+1 (849) 264-5770",
     form_message_label: "How can I help you? *",
     form_message_placeholder: "Tell me about your goals, timeline, or any details about your brand...",
-    form_submit_btn: "SEND EMAIL NOW 💌",
+    form_submit_btn: "SEND & OPEN WHATSAPP 📲✨",
+    form_submit_loading: "Preparing message...",
     form_wa_btn: "Chat on WhatsApp",
     form_success_title: "Message prepared successfully!",
-    form_success_desc: "Thank you for reaching out! You've been redirected to your email client to send the email directly to <strong>Franchelyzabala5@gmail.com</strong>, or message me directly on WhatsApp at <strong>+1 (849) 264-5770</strong>.",
+    form_success_desc: "Your details have been processed and you are being redirected to WhatsApp to chat directly with Franchely (+1 849 264-5770). If it did not open automatically, tap the green button below:",
+    form_success_btn_wa: "Continue to WhatsApp (+1 849 264-5770)",
+    form_success_btn_email: "✉ Send email copy as well",
     form_success_reset: "Send another message",
 
     // Footer

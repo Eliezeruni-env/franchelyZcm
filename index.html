@@ -617,7 +617,7 @@
               <div class="portfolio-item card-image-preview" 
                    data-project-id="project_4">
                 <div class="item-inner">
-                  <img src="assets/images/mug_studio_badges.jpg" alt="Badges e Ilustraciones Mug Studio RD" loading="lazy">
+                  <img src="assets/images/mug_studio_badges_clean.jpg?v=20260914" alt="Badges e Ilustraciones Mug Studio RD" loading="lazy">
                   <div class="item-overlay">
                     <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
@@ -639,7 +639,7 @@
               <div class="portfolio-item card-image-preview" 
                    data-project-id="project_6">
                 <div class="item-inner">
-                  <img src="assets/images/mug_studio_manifesto.jpg" alt="Storytelling Mug Studio RD" loading="lazy">
+                  <img src="assets/images/mug_studio_manifesto_clean.jpg?v=20260914" alt="Storytelling Mug Studio RD" loading="lazy">
                   <div class="item-overlay">
                     <span data-i18n="portfolio_view_detail">Ver detalle ↗</span>
                   </div>
@@ -802,8 +802,8 @@
 
                 <div class="form-submit-row">
                   <button type="submit" class="btn-submit" id="submitBtn">
-                    <span class="btn-text" data-i18n="form_submit_btn">ENVIAR CORREO AHORA 💌</span>
-                    <span class="btn-loader" style="display: none;">Enviando...</span>
+                    <span class="btn-text" data-i18n="form_submit_btn">ENVIAR Y ABRIR WHATSAPP 📲✨</span>
+                    <span class="btn-loader" style="display: none;" data-i18n="form_submit_loading">Preparando mensaje...</span>
                   </button>
                   <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20tus%20servicios." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                     <svg viewBox="0 0 24 24" fill="currentColor" class="wa-btn-icon">
@@ -818,10 +818,16 @@
               <div class="form-success-banner" id="formSuccess" style="display: none;">
                 <div class="success-icon">✨</div>
                 <h4 data-i18n="form_success_title">¡Mensaje preparado con éxito!</h4>
-                <p data-i18n-html="form_success_desc">Muchas gracias por contactarme. Te he redirigido a tu cliente de correo para enviar el mensaje directamente a <strong>Franchelyzabala5@gmail.com</strong>, o también puedes escribirme directamente a WhatsApp al <strong>+1 (849) 264-5770</strong>.</p>
-                <div class="success-actions">
-                  <a href="https://wa.me/18492645770?text=Hola%20Franchely!%20Te%20acabo%20de%20escribir%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
-                    Abrir WhatsApp (+1 849 264-5770)
+                <p data-i18n-html="form_success_desc">Tus datos han sido procesados y te estamos redirigiendo a WhatsApp para que converses directamente con Franchely (+1 849 264-5770). Si no se abrió automáticamente, haz clic en el botón verde a continuación:</p>
+                <div class="success-actions" style="display: flex; flex-direction: column; gap: 0.8rem; align-items: center;">
+                  <a href="https://wa.me/18492645770" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct" id="btnSuccessWa" style="font-size: 0.95rem; padding: 0.85rem 1.8rem;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="wa-btn-icon" style="width: 20px; height: 20px;">
+                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
+                    </svg>
+                    <span data-i18n="form_success_btn_wa">Continuar en WhatsApp (+1 849 264-5770)</span>
+                  </a>
+                  <a href="mailto:Franchelyzabala5@gmail.com" class="btn-reset-form" id="btnSuccessMail" style="text-decoration: none;" data-i18n="form_success_btn_email">
+                    ✉ Enviar también copia por Correo
                   </a>
                   <button type="button" class="btn-reset-form" id="btnResetForm" data-i18n="form_success_reset">Enviar otro mensaje</button>
                 </div>

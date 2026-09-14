@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
       }
       res.writeHead(200, {
         'Content-Type': contentType,
-        'Cache-Control': 'public, max-age=3600'
+        'Cache-Control': 'no-cache, must-revalidate'
       });
       res.end(content);
     });

@@ -223,32 +223,53 @@ document.addEventListener('DOMContentLoaded', () => {
       // Submit feedback state
       const btnText = submitBtn.querySelector('.btn-text');
       const btnLoader = submitBtn.querySelector('.btn-loader');
-      btnText.style.display = 'none';
-      btnLoader.style.display = 'inline-block';
+      if (btnText) btnText.style.display = 'none';
+      if (btnLoader) btnLoader.style.display = 'inline-block';
       submitBtn.disabled = true;
 
-      // Construct Mailto URI to ensure the email can be dispatched directly
-      const subject = `Nuevo mensaje de ${nameInput.value.trim()} - ${serviceSelect.value}`;
-      const body = `Hola Franchely,\n\nMi nombre es: ${nameInput.value.trim()}\nCorreo: ${emailInput.value.trim()}\nTeléfono/WhatsApp: ${phoneInput.value.trim() || 'No especificado'}\nServicio de interés: ${serviceSelect.value}\n\nMensaje:\n${messageInput.value.trim()}\n\n---\nEnviado desde el formulario web`;
+      const clientName = nameInput.value.trim();
+      const clientEmail = emailInput.value.trim();
+      const clientPhone = phoneInput.value.trim() || 'No especificado';
+      const clientService = serviceSelect.value;
+      const clientMessage = messageInput.value.trim();
 
-      const mailtoUrl = `mailto:Franchelyzabala5@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      // Format clean, professional WhatsApp text
+      const waMessage = `¡Hola Franchely! 👋 Te envío una solicitud desde tu sitio web:\n\n👤 *Nombre / Marca:* ${clientName}\n📧 *Correo:* ${clientEmail}\n📱 *Teléfono / WhatsApp:* ${clientPhone}\n🎯 *Servicio de interés:* ${clientService}\n\n💬 *Mensaje:* \n${clientMessage}`;
+      const waUrl = `https://wa.me/18492645770?text=${encodeURIComponent(waMessage)}`;
 
-      // Simulate a polite delay before opening mail client & showing success banner
+      // Construct Mailto URI as fallback
+      const subject = `Nuevo mensaje de ${clientName} - ${clientService}`;
+      const mailtoUrl = `mailto:Franchelyzabala5@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(waMessage)}`;
+
+      // Update success banner links
+      const btnSuccessWa = document.getElementById('btnSuccessWa');
+      if (btnSuccessWa) {
+        btnSuccessWa.href = waUrl;
+      }
+      const btnSuccessMail = document.getElementById('btnSuccessMail');
+      if (btnSuccessMail) {
+        btnSuccessMail.href = mailtoUrl;
+      }
+
+      // Simulate polite delay before showing success banner and redirecting to WhatsApp
       setTimeout(() => {
         contactForm.style.display = 'none';
         formSuccess.style.display = 'block';
 
-        btnText.style.display = 'inline-block';
-        btnLoader.style.display = 'none';
+        if (btnText) btnText.style.display = 'inline-block';
+        if (btnLoader) btnLoader.style.display = 'none';
         submitBtn.disabled = false;
 
-        // Trigger client mail window
+        // Redirect to WhatsApp immediately with form details
         try {
-          window.location.href = mailtoUrl;
+          const opened = window.open(waUrl, '_blank');
+          if (!opened || opened.closed || typeof opened.closed === 'undefined') {
+            window.location.href = waUrl;
+          }
         } catch (err) {
-          console.log('Mailto triggered');
+          window.location.href = waUrl;
         }
-      }, 700);
+      }, 600);
     });
 
     if (btnResetForm) {

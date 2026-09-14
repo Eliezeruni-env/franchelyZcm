@@ -65,6 +65,37 @@ const translations = {
     portfolio_title: "Algunos proyectos",
     portfolio_view_detail: "Ver detalle ↗",
 
+    // Portfolio Projects Details (Bilingual Modal)
+    project_1_title: "Identidad de Marca: Mug Studio RD",
+    project_1_category: "Branding & Identidad Visual",
+    project_1_client: "Cliente: Mug Studio RD",
+    project_1_desc: "Diseño integral de identidad visual, logotipo, isotipo y dirección de arte para Mug Studio RD, enfocada en conectar con los amantes del café y piezas de cerámica únicas.",
+
+    project_2_title: "Identidad Institucional: Monograma Lavanda",
+    project_2_category: "Identidad de Marca",
+    project_2_client: "Franchely Zabala",
+    project_2_desc: "Logotipo institucional con monograma botánico entrelazado 'FZ' sobre fondo lavanda pastel con tipografía serif refinada. Elegante, sereno y memorable.",
+
+    project_3_title: "Paleta Cromática & Branding: Mug Studio RD",
+    project_3_category: "Dirección Creativa & Color",
+    project_3_client: "Cliente: Mug Studio RD",
+    project_3_desc: "Estructuración de paleta de colores alegre y fresca (amarillo cálido, blanco marfil y turquesa vibrante) para destacar en el feed de Instagram, papelería y empaques.",
+
+    project_4_title: "Insignias Gráficas & Badges: Mug Studio RD",
+    project_4_category: "Ilustración & Packaging",
+    project_4_client: "Cliente: Mug Studio RD",
+    project_4_desc: "Diseño de insignias de fidelización, iconos ilustrados de tazas y elementos para historias destacadas, stickers de empaque y branding experiencial.",
+
+    project_5_title: "Variante Celeste: Monograma Institucional",
+    project_5_category: "Identidad Corporativa",
+    project_5_client: "Franchely Zabala",
+    project_5_desc: "Variante de isotipo corporativo en tonalidad azul cielo serena para aplicaciones en papelería creativa, certificados digitales y membretes de marca.",
+
+    project_6_title: "Storytelling de Marca & Manifiesto: Mug Studio RD",
+    project_6_category: "Copywriting & Storytelling",
+    project_6_client: "Cliente: Mug Studio RD",
+    project_6_desc: "Redacción creativa y manifiesto de marca: 'Las tazas no solo son tazas, son momentos para transformar lo cotidiano'. Copywriting estratégico con emoción y cercanía.",
+
     // Testimonials
     testimonials_tag: "LO QUE DICEN DE MÍ",
     testimonials_title: "Experiencias que inspiran",
@@ -175,6 +206,37 @@ const translations = {
     portfolio_tag: "MY WORK",
     portfolio_title: "Featured Projects",
     portfolio_view_detail: "View details ↗",
+
+    // Portfolio Projects Details (Bilingual Modal)
+    project_1_title: "Brand Identity: Mug Studio RD",
+    project_1_category: "Branding & Visual Identity",
+    project_1_client: "Client: Mug Studio RD",
+    project_1_desc: "End-to-end visual identity, logo system, iconography, and art direction for Mug Studio RD, crafted to connect deeply with coffee lovers and unique ceramic enthusiasts.",
+
+    project_2_title: "Institutional Identity: Lavender Monogram",
+    project_2_category: "Brand Identity",
+    project_2_client: "Franchely Zabala",
+    project_2_desc: "Editorial botanical monogram 'FZ' on a pastel lavender canvas paired with refined serif typography. Elegant, timeless, and distinctly memorable.",
+
+    project_3_title: "Color Palette & Branding: Mug Studio RD",
+    project_3_category: "Creative Direction & Color",
+    project_3_client: "Client: Mug Studio RD",
+    project_3_desc: "Curated vibrant and fresh color palette (warm yellow, ivory white, and energetic turquoise) engineered to elevate social media feed aesthetics, stationery, and packaging.",
+
+    project_4_title: "Brand Badges & Graphic Icons: Mug Studio RD",
+    project_4_category: "Illustration & Packaging",
+    project_4_client: "Client: Mug Studio RD",
+    project_4_desc: "Custom illustrated badges, loyalty stickers, and coffee icons designed for Instagram story highlights, delivery packaging, and brand merchandising.",
+
+    project_5_title: "Sky Blue Edition: Institutional Monogram",
+    project_5_category: "Corporate Identity",
+    project_5_client: "Franchely Zabala",
+    project_5_desc: "Serene sky blue monogram variation tailored for creative stationery, digital certificates, and luxury editorial brand touchpoints.",
+
+    project_6_title: "Brand Storytelling & Manifesto: Mug Studio RD",
+    project_6_category: "Copywriting & Storytelling",
+    project_6_client: "Client: Mug Studio RD",
+    project_6_desc: "Emotional brand storytelling and manifesto copy: 'Mugs aren't just mugs—they are daily rituals turning routine into romance.' Strategic, heart-centered copywriting.",
 
     // Testimonials
     testimonials_tag: "TESTIMONIALS",

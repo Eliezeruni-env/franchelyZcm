@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 4. Portfolio Modal / Lightbox ---
+  // --- 4. Portfolio Modal / Lightbox (Dynamically Bilingual) ---
   const projectItems = document.querySelectorAll('.portfolio-item');
   const modal = document.getElementById('projectModal');
   const modalClose = document.getElementById('modalClose');
@@ -86,16 +86,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnModalWa = document.getElementById('btnModalWa');
   const btnModalContact = document.getElementById('btnModalContact');
 
+  let currentOpenProjectItem = null;
+
+  const updateModalContent = (item) => {
+    if (!item) return;
+    const projectId = item.getAttribute('data-project-id') || 'project_1';
+    const lang = localStorage.getItem('fz_preferred_lang') || 'es';
+    const t = (typeof translations !== 'undefined' && translations[lang]) ? translations[lang] : {};
+
+    const title = t[`${projectId}_title`] || item.getAttribute('data-title') || 'Proyecto de Marca';
+    const desc = t[`${projectId}_desc`] || item.getAttribute('data-desc') || '';
+    const category = t[`${projectId}_category`] || item.getAttribute('data-category') || (t.modal_badge || 'PROYECTO DESTACADO');
+    const client = t[`${projectId}_client`] || item.getAttribute('data-client') || 'Mug Studio RD';
+
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalDesc) modalDesc.textContent = desc;
+    if (modalCategory) modalCategory.textContent = category;
+    if (modalClient) modalClient.textContent = client;
+
+    // Update personalized WhatsApp message with translated project title
+    if (btnModalWa) {
+      const waMsg = (lang === 'en')
+        ? `Hello Franchely! I saw the project "${title}" in your portfolio and would like to request a quote for my brand.`
+        : `¡Hola Franchely! Vi el proyecto "${title}" en tu portafolio y me gustaría cotizar una propuesta similar para mi marca.`;
+      btnModalWa.href = `https://wa.me/18492645770?text=${encodeURIComponent(waMsg)}`;
+    }
+  };
+
   const openProjectModal = (item) => {
-    const title = item.getAttribute('data-title') || 'Proyecto de Marca';
-    const desc = item.getAttribute('data-desc') || 'Estrategia y contenido desarrollado por Franchely Zabala.';
-    const category = item.getAttribute('data-category') || 'PROYECTO DESTACADO';
-    const client = item.getAttribute('data-client') || 'Mug Studio RD';
+    currentOpenProjectItem = item;
 
     // Find original high-res image source
     const imgEl = item.querySelector('img');
     const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
-    const imgAlt = imgEl ? (imgEl.getAttribute('alt') || title) : title;
+    const imgAlt = imgEl ? (imgEl.getAttribute('alt') || 'Proyecto') : 'Proyecto';
 
     // Render clean uncropped image preview stage
     modalPreview.innerHTML = `
@@ -104,16 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    if (modalTitle) modalTitle.textContent = title;
-    if (modalDesc) modalDesc.textContent = desc;
-    if (modalCategory) modalCategory.textContent = category;
-    if (modalClient) modalClient.textContent = client;
-
-    // Update personalized WhatsApp message with this project title
-    if (btnModalWa) {
-      const waMsg = `¡Hola Franchely! Vi el proyecto "${title}" en tu portafolio y me gustaría cotizar una propuesta similar para mi marca.`;
-      btnModalWa.href = `https://wa.me/18492645770?text=${encodeURIComponent(waMsg)}`;
-    }
+    updateModalContent(item);
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -322,6 +337,11 @@ document.addEventListener('DOMContentLoaded', () => {
         btnEs.classList.remove('active');
         btnEs.setAttribute('aria-pressed', 'false');
       }
+    }
+
+    // 5. Update open modal if currently active
+    if (currentOpenProjectItem) {
+      updateModalContent(currentOpenProjectItem);
     }
   };
 

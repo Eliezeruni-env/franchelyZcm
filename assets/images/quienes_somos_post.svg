@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F7F9FC" />
+    </linearGradient>
+    <filter id="postShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#403050" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="600" height="600" fill="url(#bgGrad)" />
+
+  <!-- Organic Sky Blue Wave Accents in corners (Matching her Instagram post) -->
+  <path d="M 400,0 C 450,80 500,120 600,150 L 600,0 Z" fill="#95BDE2" opacity="0.85" />
+  <path d="M 0,460 C 90,440 180,500 220,600 L 0,600 Z" fill="#95BDE2" opacity="0.85" />
+  
+  <!-- Subtle Botanical line art in background -->
+  <g stroke="#FFFFFF" fill="none" opacity="0.75">
+    <path d="M 470,20 Q 510,70 570,100" stroke-width="2" />
+    <path d="M 495,45 Q 535,40 545,25" stroke-width="1.5" />
+    <path d="M 525,70 Q 565,65 580,50" stroke-width="1.5" />
+  </g>
+  <g stroke="#FFFFFF" fill="none" opacity="0.75">
+    <path d="M 40,560 Q 90,520 150,510" stroke-width="2" />
+    <path d="M 70,545 Q 95,505 125,510" stroke-width="1.5" />
+  </g>
+
+  <!-- Central Post Card with Lavender Border -->
+  <rect x="50" y="50" width="500" height="500" fill="#FFFFFF" stroke="#CBBBE0" stroke-width="10" rx="4" filter="url(#postShadow)" />
+
+  <!-- Monogram Logo at Top Center -->
+  <g transform="translate(300, 150)">
+    <!-- Serif Z -->
+    <path d="
+      M -48,-42 
+      L 46,-42 
+      L 46,-32 
+      C 40,-32 37,-30 31,-22 
+      L -19,30 
+      L 40,30 
+      C 47,30 50,26 53,19 
+      L 56,19 
+      L 54,42 
+      L -50,42 
+      L -50,32 
+      C -44,32 -41,28 -37,22 
+      L 14,-30 
+      L -42,-30 
+      C -47,-30 -51,-26 -53,-19 
+      L -56,-19 
+      Z" 
+      fill="#1A1520" />
+
+    <!-- Delicate Botanical Branch -->
+    <g stroke="#1A1520" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -22,40 Q -4,6 14,-25 Q 21,-40 28,-49" stroke-width="1.2" />
+      <path d="M -15,26 C -26,26 -32,17 -24,11 C -17,12 -13,20 -15,26 Z" stroke-width="0.9" fill="rgba(255,255,255,0.4)" />
+      <path d="M -6,13 C -17,7 -19,-5 -11,-9 C -5,-6 -3,3 -6,13 Z" stroke-width="0.9" fill="rgba(255,255,255,0.4)" />
+      <path d="M 7,-8 C 15,-6 23,-14 21,-22 C 14,-20 9,-15 7,-8 Z" stroke-width="0.9" fill="rgba(255,255,255,0.4)" />
+    </g>
+
+    <!-- Calligraphic Script Loop Flourish -->
+    <g fill="none" stroke="#1A1520" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -75,-21 C -57,-25 -22,-27 15,-29 C 37,-30 54,-21 40,-5 C 26,11 -11,24 -39,18 C -64,13 -61,-6 -33,-9 C -11,-11 20,3 43,21" stroke-width="1.4" />
+    </g>
+  </g>
+
+  <!-- Title: "Quiénes Somos" -->
+  <text x="300" y="248" text-anchor="middle" font-family="'Playfair Display', 'Cormorant Garamond', Georgia, serif" font-size="44" font-weight="600" fill="#1C1724" letter-spacing="1">
+    Quiénes Somos
+  </text>
+
+  <!-- Paragraph Body Text from Post -->
+  <text x="300" y="300" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="500" fill="#2E243B" letter-spacing="0.2">
+    Somos especialistas en gestión de redes sociales dándoles
+  </text>
+  <text x="300" y="328" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="500" fill="#2E243B" letter-spacing="0.2">
+    a nuestros clientes perfiles óptimos para cada plataforma.
+  </text>
+  <text x="300" y="356" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="500" fill="#2E243B" letter-spacing="0.2">
+    Ayudándoles a convertir sus redes sociales en el mejor
+  </text>
+  <text x="300" y="384" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="500" fill="#2E243B" letter-spacing="0.2">
+    aliado de promoción y automatización de sus negocios o
+  </text>
+  <text x="300" y="412" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="500" fill="#2E243B" letter-spacing="0.2">
+    marcas personales.
+  </text>
+
+  <!-- Pill Badge: "@franchelyzcm" -->
+  <g transform="translate(300, 475)">
+    <rect x="-105" y="-18" width="210" height="36" rx="18" fill="#C5B4DB" />
+    <text x="0" y="6" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">
+      @franchelyzcm
+    </text>
+  </g>
+
+</svg>

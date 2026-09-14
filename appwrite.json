@@ -1,0 +1,13 @@
+{
+  "projectId": "franchelyzcm",
+  "projectName": "Franchely Zabala Portfolio",
+  "sites": [
+    {
+      "$id": "franchelyzcm-portfolio",
+      "name": "Franchely Zabala Portfolio",
+      "framework": "static",
+      "root": "./",
+      "entrypoint": "index.html"
+    }
+  ]
+}
